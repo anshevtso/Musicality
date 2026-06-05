@@ -1,0 +1,246 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Arial; color: #1a1a1a; -webkit-text-stroke: #1a1a1a}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Arial; color: #103cc0; -webkit-text-stroke: #103cc0}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Arial; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 15.0px}
+    span.s1 {font-kerning: none; background-color: #ffffff}
+    span.s2 {font-kerning: none; color: #1a1a1a; background-color: #ffffff; -webkit-text-stroke: 0px #1a1a1a}
+    span.s3 {text-decoration: underline ; font-kerning: none; color: #103cc0; -webkit-text-stroke: 0px #103cc0}
+    span.s4 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ru"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;title&gt;Ultimate Performance OS&lt;/title&gt;</span></p>
+<p class="p2"><span class="s2">&lt;script src="<a href="https://cdn.tailwindcss.com/"><span class="s3">https://cdn.tailwindcss.com</span></a>"&gt;&lt;/script&gt;</span></p>
+<p class="p2"><span class="s2">&lt;link href="<a href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap"><span class="s3">https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap</span></a>" rel="stylesheet"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;style&gt;</span></p>
+<p class="p1"><span class="s1">body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; -webkit-font-smoothing: antialiased; }</span></p>
+<p class="p1"><span class="s1">.glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 28px; }</span></p>
+<p class="p1"><span class="s1">.cell { min-width: 28px; height: 28px; border-radius: 8px; border: 1px solid #222; cursor: pointer; transition: 0.3s; flex-shrink: 0; }</span></p>
+<p class="p1"><span class="s1">.cell-green { background: #32D74B; border-color: #32D74B; box-shadow: 0 0 15px rgba(50, 215, 75, 0.3); }</span></p>
+<p class="p1"><span class="s1">.cell-yellow { background: #FFD60A; border-color: #FFD60A; box-shadow: 0 0 15px rgba(255, 214, 10, 0.3); }</span></p>
+<p class="p1"><span class="s1">.cell-red { background: #FF453A; border-color: #FF453A; box-shadow: 0 0 15px rgba(255, 69, 58, 0.3); }</span></p>
+<p class="p1"><span class="s1">.cell-purple { background: #BF5AF2; border-color: #BF5AF2; }</span></p>
+<p class="p1"><span class="s1">.scroll-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }</span></p>
+<p class="p1"><span class="s1">.scroll-row::-webkit-scrollbar { display: none; }</span></p>
+<p class="p1"><span class="s1">.habit-label { min-width: 110px; font-size: 12px; font-weight: 800; color: #777; text-transform: uppercase; }</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">/* Кольца активности */</span></p>
+<p class="p1"><span class="s1">.ring-container { position: relative; width: 60px; height: 60px; }</span></p>
+<p class="p1"><span class="s1">svg circle { fill: none; stroke-width: 6; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 0.5s; }</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">/* Сетка календаря */</span></p>
+<p class="p1"><span class="s1">.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }</span></p>
+<p class="p1"><span class="s1">.cal-day { min-height: 110px; padding: 10px; border: 1px solid #111; border-radius: 16px; transition: 0.2s; }</span></p>
+<p class="p1"><span class="s1">.cal-day:hover { background: rgba(255,255,255,0.02); }</span></p>
+<p class="p1"><span class="s1">.frog-input { background: rgba(50, 215, 75, 0.1); border-radius: 6px; color: #32D74B; font-size: 10px; font-weight: 900; padding: 4px; width: 100%; border: none; outline: none; margin-bottom: 5px; text-transform: uppercase; }</span></p>
+<p class="p1"><span class="s1">textarea { background: transparent; width: 100%; height: 50px; border: none; outline: none; color: #999; font-size: 11px; resize: none; }</span></p>
+<p class="p1"><span class="s1">&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body class="p-4 md:p-10"&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">&lt;header class="mb-10 grid md:grid-cols-2 gap-6 items-center"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="flex items-center gap-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h1 class="text-4xl font-black italic uppercase leading-none tracking-tighter"&gt;OS / &lt;span id="current-month-display" class="text-[#32D74B]"&gt;MAY&lt;/span&gt;&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1">&lt;select id="month-selector" onchange="changeMonth()" class="bg-transparent text-[10px] font-bold text-gray-500 uppercase outline-none cursor-pointer mt-2"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;option value="4"&gt;May 2026&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">&lt;option value="5"&gt;June 2026&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">&lt;option value="6"&gt;July 2026&lt;/option&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/select&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="flex gap-2"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="ring-container"&gt;&lt;svg width="60" height="60"&gt;&lt;circle cx="30" cy="30" r="25" stroke="#111"/&gt;&lt;circle id="ring-sport" cx="30" cy="30" r="25" stroke="#32D74B" stroke-dasharray="157" stroke-dashoffset="157"/&gt;&lt;/svg&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="ring-container"&gt;&lt;svg width="60" height="60"&gt;&lt;circle cx="30" cy="30" r="25" stroke="#111"/&gt;&lt;circle id="ring-habits" cx="30" cy="30" r="25" stroke="#BF5AF2" stroke-dasharray="157" stroke-dashoffset="157"/&gt;&lt;/svg&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="glass p-4 flex justify-between items-center"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="text-[9px] font-black text-gray-500 uppercase tracking-widest"&gt;Passive Income Goal&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="text-xl font-black italic"&gt;10,000 &lt;span class="text-[12px] text-[#32D74B]"&gt;RUB&lt;/span&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="w-full bg-[#111] h-1 rounded-full mt-2"&gt;&lt;div id="finance-progress" class="bg-[#32D74B] h-1 rounded-full" style="width: 45%"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;button onclick="togglePortfolio()" id="portfolio-btn" class="bg-[#222] text-[9px] font-black px-4 py-2 rounded-full hover:bg-[#32D74B] hover:text-black transition uppercase"&gt;Portfolio Rev&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/header&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">&lt;div class="grid lg:grid-cols-12 gap-8"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;section class="lg:col-span-5 space-y-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="glass p-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h2 class="text-xs font-black uppercase mb-8 tracking-widest text-gray-400"&gt;Core Disciplines&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div id="habit-tracker" class="space-y-6"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">&lt;section class="lg:col-span-7 space-y-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="glass p-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h2 class="text-xs font-black uppercase mb-8 tracking-widest text-gray-400"&gt;Monthly Architecture&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="calendar-grid" id="calendar"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="mt-8 border-t border-white/5 pt-6"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;h3 class="text-[10px] font-black uppercase text-[#32D74B] mb-3"&gt;Weekly Reflection&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1">&lt;textarea class="w-full !h-20 glass p-4 rounded-xl text-sm" placeholder="Что сделало меня сильнее на этой неделе?"&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/section&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">&lt;script&gt;</span></p>
+<p class="p1"><span class="s1">const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];</span></p>
+<p class="p1"><span class="s1">let currentYear = 2026;</span></p>
+<p class="p1"><span class="s1">let currentMonth = parseInt(localStorage.getItem('selectedMonth')) || 4; // Default May</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">const habitList = [</span></p>
+<p class="p1"><span class="s1">{ id: 'gym', name: 'Gym Matrix', type: 'triple', cat: 'sport' },</span></p>
+<p class="p1"><span class="s1">{ id: 'water', name: 'Water (2L)', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'plank', name: 'Plank', type: 'simple', cat: 'sport' },</span></p>
+<p class="p1"><span class="s1">{ id: 'friends', name: 'Social', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'travel', name: 'Travel', type: 'travel', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'epilation', name: 'Self-Care', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'learning', name: 'Education', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'sleep', name: 'Sleep 7h+', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'detox', name: 'Digital Detox', type: 'simple', cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'custom1', name: 'Goal 01', type: 'simple', editable: true, cat: 'habits' },</span></p>
+<p class="p1"><span class="s1">{ id: 'mood', name: 'Mood', type: 'triple', cat: 'habits' }</span></p>
+<p class="p1"><span class="s1">];</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function init() {</span></p>
+<p class="p1"><span class="s1">renderHabits();</span></p>
+<p class="p1"><span class="s1">renderCalendar();</span></p>
+<p class="p1"><span class="s1">loadAllData();</span></p>
+<p class="p1"><span class="s1">updateRings();</span></p>
+<p class="p1"><span class="s1">document.getElementById('current-month-display').innerText = monthNames[currentMonth];</span></p>
+<p class="p1"><span class="s1">document.getElementById('month-selector').value = currentMonth;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function renderHabits() {</span></p>
+<p class="p1"><span class="s1">const container = document.getElementById('habit-tracker');</span></p>
+<p class="p1"><span class="s1">container.innerHTML = '';</span></p>
+<p class="p1"><span class="s1">habitList.forEach(h =&gt; {</span></p>
+<p class="p1"><span class="s1">const row = document.createElement('div');</span></p>
+<p class="p1"><span class="s1">row.className = 'space-y-2';</span></p>
+<p class="p1"><span class="s1">let name = localStorage.getItem(`label-${<a href="http://h.id/"><span class="s3">h.id</span></a>}`) || <a href="http://h.name/"><span class="s3">h.name</span></a>;</span></p>
+<p class="p1"><span class="s1">let label = h.editable ? `&lt;input type="text" id="label-${<a href="http://h.id/"><span class="s3">h.id</span></a>}" onchange="saveHabitName('${<a href="http://h.id/"><span class="s3">h.id</span></a>}')" value="${name}" class="bg-transparent habit-label outline-none border-b border-white/5"&gt;` : `&lt;div class="habit-label"&gt;${name}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1">row.innerHTML = `${label}&lt;div class="scroll-row" id="row-${<a href="http://h.id/"><span class="s3">h.id</span></a>}" data-type="${h.type}" data-cat="${<a href="http://h.cat/"><span class="s3">h.cat</span></a>}"&gt;${Array.from({length: 31}, (_, i) =&gt; `&lt;div class="cell" id="cell-${currentMonth}-${<a href="http://h.id/"><span class="s3">h.id</span></a>}-${i+1}" data-day="${i+1}" data-state="0"&gt;&lt;/div&gt;`).join('')}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1">container.appendChild(row);</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function renderCalendar() {</span></p>
+<p class="p1"><span class="s1">const cal = document.getElementById('calendar');</span></p>
+<p class="p1"><span class="s1">cal.innerHTML = ['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d =&gt; `&lt;div class="text-[9px] font-black text-gray-700 text-center uppercase"&gt;${d}&lt;/div&gt;`).join('');</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">const firstDay = new Date(currentYear, currentMonth, 1).getDay();</span></p>
+<p class="p1"><span class="s1">const offset = firstDay === 0 ? 6 : firstDay - 1;</span></p>
+<p class="p1"><span class="s1">const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">for(let i=0; i&lt;offset; i++) cal.innerHTML += `&lt;div class="cal-day opacity-5"&gt;&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1">for(let i=1; i&lt;=daysInMonth; i++) {</span></p>
+<p class="p1"><span class="s1">cal.innerHTML += `&lt;div class="cal-day glass"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;div class="flex justify-between items-center mb-1"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;span class="day-num"&gt;${i}&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1">&lt;input type="text" id="frog-${currentMonth}-${i}" oninput="saveData()" class="frog-input" placeholder="FROG"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1">&lt;textarea id="note-${currentMonth}-${i}" oninput="saveData()" placeholder="Agenda..."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function changeMonth() {</span></p>
+<p class="p1"><span class="s1">currentMonth = parseInt(document.getElementById('month-selector').value);</span></p>
+<p class="p1"><span class="s1">localStorage.setItem('selectedMonth', currentMonth);</span></p>
+<p class="p1"><span class="s1">init();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">// STORAGE LOGIC</span></p>
+<p class="p1"><span class="s1">function saveData() {</span></p>
+<p class="p1"><span class="s1">const data = { habits: {}, notes: {}, frogs: {}, portfolio: localStorage.getItem('portfolio') };</span></p>
+<p class="p1"><span class="s1">document.querySelectorAll('.cell').forEach(c =&gt; { if(<a href="http://c.id/"><span class="s3">c.id</span></a>) data.habits[<a href="http://c.id/"><span class="s3">c.id</span></a>] = { state: c.dataset.state, cls: c.className } });</span></p>
+<p class="p1"><span class="s1">document.querySelectorAll('textarea').forEach(t =&gt; { if(<a href="http://t.id/"><span class="s3">t.id</span></a>) data.notes[<a href="http://t.id/"><span class="s3">t.id</span></a>] = t.value });</span></p>
+<p class="p1"><span class="s1">document.querySelectorAll('.frog-input').forEach(f =&gt; { if(<a href="http://f.id/"><span class="s3">f.id</span></a>) data.frogs[<a href="http://f.id/"><span class="s3">f.id</span></a>] = f.value });</span></p>
+<p class="p1"><span class="s1">localStorage.setItem(`db_${currentYear}_${currentMonth}`, JSON.stringify(data));</span></p>
+<p class="p1"><span class="s1">updateRings();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function loadAllData() {</span></p>
+<p class="p1"><span class="s1">const data = JSON.parse(localStorage.getItem(`db_${currentYear}_${currentMonth}`) || '{}');</span></p>
+<p class="p1"><span class="s1">if(data.habits) Object.keys(data.habits).forEach(id =&gt; {<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">let el = document.getElementById(id);<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1">if(el) { el.dataset.state = data.habits[id].state; el.className = data.habits[id].cls; }</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p1"><span class="s1">if(data.notes) Object.keys(data.notes).forEach(id =&gt; { let el = document.getElementById(id); if(el) el.value = data.notes[id]; });</span></p>
+<p class="p1"><span class="s1">if(data.frogs) Object.keys(data.frogs).forEach(id =&gt; { let el = document.getElementById(id); if(el) el.value = data.frogs[id]; });</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">if(localStorage.getItem('portfolio') === 'true') document.getElementById('portfolio-btn').classList.add('bg-[#32D74B]', 'text-black');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function saveHabitName(id) {</span></p>
+<p class="p1"><span class="s1">localStorage.setItem(`label-${id}`, document.getElementById(`label-${id}`).value);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function togglePortfolio() {</span></p>
+<p class="p1"><span class="s1">const btn = document.getElementById('portfolio-btn');</span></p>
+<p class="p1"><span class="s1">const isActive = btn.classList.toggle('bg-[#32D74B]');</span></p>
+<p class="p1"><span class="s1">btn.classList.toggle('text-black');</span></p>
+<p class="p1"><span class="s1">localStorage.setItem('portfolio', isActive);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">function updateRings() {</span></p>
+<p class="p1"><span class="s1">const today = new Date().getDate();</span></p>
+<p class="p1"><span class="s1">const cells = document.querySelectorAll(`[data-day="${today}"]`);</span></p>
+<p class="p1"><span class="s1">let sportDone = 0, sportTotal = 0, habitDone = 0, habitTotal = 0;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">cells.forEach(c =&gt; {</span></p>
+<p class="p2"><span class="s2">const cat = <a href="http://c.parentelement.dataset.cat/"><span class="s3">c.parentElement.dataset.cat</span></a>;</span></p>
+<p class="p1"><span class="s1">const active = c.classList.contains('cell-green') || c.classList.contains('cell-yellow') || c.classList.contains('cell-red');</span></p>
+<p class="p1"><span class="s1">if(cat === 'sport') { sportTotal++; if(active) sportDone++; }</span></p>
+<p class="p1"><span class="s1">else { habitTotal++; if(active) habitDone++; }</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">const setRing = (id, percent) =&gt; {</span></p>
+<p class="p1"><span class="s1">const offset = 157 - (157 * percent);</span></p>
+<p class="p1"><span class="s1">document.getElementById(id).style.strokeDashoffset = offset;</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p1"><span class="s1">setRing('ring-sport', sportTotal ? sportDone/sportTotal : 0);</span></p>
+<p class="p1"><span class="s1">setRing('ring-habits', habitTotal ? habitDone/habitTotal : 0);</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">document.addEventListener('click', (e) =&gt; {</span></p>
+<p class="p1"><span class="s1">if (e.target.classList.contains('cell')) {</span></p>
+<p class="p1"><span class="s1">const cell = e.target;</span></p>
+<p class="p1"><span class="s1">const type = cell.parentElement.dataset.type;</span></p>
+<p class="p1"><span class="s1">let state = parseInt(cell.dataset.state);</span></p>
+<p class="p1"><span class="s1">if (type === 'simple') cell.classList.toggle('cell-green');</span></p>
+<p class="p1"><span class="s1">else if (type === 'travel') cell.classList.toggle('cell-purple');</span></p>
+<p class="p1"><span class="s1">else if (type === 'triple') {</span></p>
+<p class="p1"><span class="s1">cell.classList.remove('cell-green', 'cell-yellow', 'cell-red');</span></p>
+<p class="p1"><span class="s1">state = (state + 1) % 4;</span></p>
+<p class="p1"><span class="s1">cell.dataset.state = state;</span></p>
+<p class="p1"><span class="s1">if (state === 1) cell.classList.add('cell-green');</span></p>
+<p class="p1"><span class="s1">if (state === 2) cell.classList.add('cell-yellow');</span></p>
+<p class="p1"><span class="s1">if (state === 3) cell.classList.add('cell-red');</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">saveData();</span></p>
+<p class="p1"><span class="s1">}</span></p>
+<p class="p1"><span class="s1">});</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+<p class="p1"><span class="s1">window.onload = init;</span></p>
+<p class="p1"><span class="s1">&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+<p class="p3"><span class="s4"></span><br></p>
+</body>
+</html>
